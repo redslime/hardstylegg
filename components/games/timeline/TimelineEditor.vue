@@ -33,7 +33,7 @@ watchOnce(data, () => instances.value = data.value)
       </template>
 
       <template #editBody>
-        <input class="input validator" type="number" min="2000" max="2025" placeholder="Answer option"
+        <input class="input validator" type="number" min="2000" max="2026" placeholder="Answer option"
                required v-model="editing!!.goal" />
 
         <ContextField v-model:input="editing!!.context" />
