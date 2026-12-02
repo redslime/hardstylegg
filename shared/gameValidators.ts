@@ -206,8 +206,8 @@ export function validateTimeline(timeline: TimelineContainer): string[] {
 
     if(!timeline.goal) {
         errors.push("Year is required")
-    } else if(timeline.goal > 2025) {
-        errors.push("Year can't be higher than 2025")
+    } else if(timeline.goal > 2026) {
+        errors.push("Year can't be higher than 2026")
     } else if(timeline.goal < 2000) {
         errors.push("Year can't be lower than 2000")
     }
