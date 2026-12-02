@@ -71,14 +71,14 @@ function submit() {
 
     <div class="flex flex-col items-center" @wheel.prevent="onWheel">
       <div class="flex flex-wrap gap-4 w-50 mb-2 place-items-center justify-center">
-        <div class="font-light text-base-content/70" v-if="selectedYear>2000">
-          {{ Math.max(2000, selectedYear-1) }}
+        <div class="font-light text-base-content/70" v-if="selectedYear>minYear">
+          {{ Math.max(minYear, selectedYear-1) }}
         </div>
         <div class="text-xl md:text-3xl font-bold">
           {{ selectedYear }}
         </div>
-        <div class="font-light text-base-content/70" v-if="selectedYear<2025">
-          {{ Math.min(2025, selectedYear+1) }}
+        <div class="font-light text-base-content/70" v-if="selectedYear<maxYear">
+          {{ Math.min(maxYear, selectedYear+1) }}
         </div>
       </div>
 
