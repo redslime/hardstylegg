@@ -33,7 +33,7 @@
     "@vite-pwa/nuxt": "^1.1.1",
     "3d-force-graph": "^1.80.0",
     "apexcharts": "^5.3.6",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "canvas-confetti": "^1.9.4",
     "d3-force-3d": "^3.0.6",
     "daisyui": "^5.3.8",
