@@ -72,6 +72,15 @@ export class ServerWordleGame extends ServerGameDef<WordleContainer> {
         }
     }
 
+    override async getExistingItems(): Promise<string[]> {
+        const recs = await prisma.game_wordle.findMany({
+            select: {
+                artist: true
+            }
+        })
+        return recs.map(r => r.artist)
+    }
+
     async mapAll(instances: game_wordleModel[]): Promise<WordleContainer[]> {
         const artistIds = instances.map(r => r.artist)
         const artists = await getArtists(artistIds)

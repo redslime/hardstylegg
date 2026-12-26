@@ -13,6 +13,7 @@ const { $gameRegistry } = useNuxtApp();
 const gameDef = $gameRegistry.WordleDef
 const { data, pending, error } = await useAsyncData<WordleContainer[]>(() => gameDef.getAllInstances(), { lazy: true })
 const { data: artists } = await useAsyncData("artist", () => getDashboardArtists(), { lazy: true })
+const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingItems(), { lazy: true })
 const instances = ref<WordleContainer[] | undefined>()
 const editing = ref<WordleContainer | undefined>()
 
@@ -48,7 +49,7 @@ watchOnce(data, () => instances.value = data.value)
         <div class="flex gap-2 items-center">
           <div class="text-2xl font-bold" v-if="editing.artist">{{ editing.artist.getDisplayName() }}</div>
           <ArtistPicker @selected="a => (editing!!.artist = a.toFlatArtist())" :title="editing!!.artist ? 'Replace' : 'Select'"
-            :filter="a => /^[a-zA-Z,-]*$/.test(a.name)"/>
+            :filter="a => /^[a-zA-Z,-]*$/.test(a.name)" :existing="existingIds" />
         </div>
       </template>
 
