@@ -13,7 +13,7 @@ import type {RichAlbum} from "~/types/content";
 const { $gameRegistry } = useNuxtApp();
 const gameDef = $gameRegistry.CompleteAlbumDef
 const { data, pending, error } = await useAsyncData<CompleteAlbumContainer[]>(() => gameDef.getAllInstances(), { lazy: true })
-const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingTracks(), { lazy: true })
+const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingItems(), { lazy: true })
 const instances = ref<CompleteAlbumContainer[] | undefined>()
 const editing = ref<CompleteAlbumContainer | undefined>()
 const editingIndex = ref<number | undefined>(-1)

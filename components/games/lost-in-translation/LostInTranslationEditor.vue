@@ -10,7 +10,7 @@ import InfoIcon from "~/components/icons/InfoIcon.vue";
 const { $gameRegistry } = useNuxtApp();
 const gameDef = $gameRegistry.LostInTranslationDef
 const { data, pending, error } = await useAsyncData<LostInTranslationContainer[]>(() => gameDef.getAllInstances(), { lazy: true })
-const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingTracks(), { lazy: true })
+const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingItems(), { lazy: true })
 const instances = ref<LostInTranslationContainer[] | undefined>()
 const editing = ref<LostInTranslationContainer | undefined>()
 

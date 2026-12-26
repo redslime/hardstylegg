@@ -109,7 +109,7 @@ export class ServerArtworkGame extends ServerGameDef<ArtworkContainer> {
         return this.respondAttempts(reportItem)
     }
 
-    override async getExistingTracks(): Promise<string[]> {
+    override async getExistingItems(): Promise<string[]> {
         const recs = await prisma.game_artwork.findMany({
             select: {
                 track_id: true

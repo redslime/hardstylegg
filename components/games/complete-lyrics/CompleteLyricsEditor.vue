@@ -10,7 +10,7 @@ import {watchOnce} from "@vueuse/shared";
 const { $gameRegistry } = useNuxtApp();
 const gameDef = $gameRegistry.CompleteLyricsDef
 const { data, pending, error } = await useAsyncData<CompleteLyricsContainer[]>(() => gameDef.getAllInstances(), { lazy: true })
-const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingTracks(), { lazy: true })
+const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingItems(), { lazy: true })
 const instances = ref<CompleteLyricsContainer[] | undefined>()
 const editing = ref<CompleteLyricsContainer | undefined>()
 const input = ref<string | undefined>()

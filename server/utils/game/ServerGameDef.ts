@@ -32,7 +32,7 @@ export abstract class ServerGameDef<T extends EditorContainer> extends GameDef<T
         return "?"
     }
 
-    public async getExistingTracks(): Promise<string[]> {
+    public async getExistingItems(): Promise<string[]> {
         return []
     }
 

@@ -11,7 +11,7 @@ export abstract class ClientGameDef<T extends EditorContainer> extends GameDef<T
     public summaryComponent: Component
 
     private instances: T[] | null = null
-    private existingTracks: string[] = []
+    private existingItems: string[] = []
 
     protected constructor(meta: GameMeta, gameComponent: Component, icon: Component, previewComponent: Component, editorComponent: Component, summaryComponent: Component) {
         super(meta)
@@ -36,9 +36,9 @@ export abstract class ClientGameDef<T extends EditorContainer> extends GameDef<T
         return this.instances
     }
 
-    public async getExistingTracks(): Promise<string[]> {
-        this.existingTracks = await $fetch<string[]>('/api/dashboard/tracks/' + this.name.toLowerCase())
-        return this.existingTracks
+    public async getExistingItems(): Promise<string[]> {
+        this.existingItems = await $fetch<string[]>('/api/dashboard/existing/' + this.name.toLowerCase())
+        return this.existingItems
     }
 
     public async getGameReports(gameId: number): Promise<GameReportFlat[]> {

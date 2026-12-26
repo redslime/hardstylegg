@@ -14,7 +14,7 @@ import {watchOnce} from "@vueuse/shared";
 const { $gameRegistry } = useNuxtApp();
 const gameDef = $gameRegistry.HeardleDef
 const { data, pending, error } = await useAsyncData<HeardleContainer[]>(() => gameDef.getAllInstances(), { lazy: true })
-const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingTracks(), { lazy: true })
+const { data: existingIds } = await useAsyncData<string[]>(() => gameDef.getExistingItems(), { lazy: true })
 const instances = ref<HeardleContainer[] | undefined>()
 const editing = ref<HeardleContainer | undefined>()
 const isUploading = ref(false)

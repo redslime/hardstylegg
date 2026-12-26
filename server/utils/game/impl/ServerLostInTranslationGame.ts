@@ -69,7 +69,7 @@ export class ServerLostInTranslationGame extends ServerGameDef<LostInTranslation
         return this.respondAttempts(reportItem)
     }
 
-    override async getExistingTracks(): Promise<string[]> {
+    override async getExistingItems(): Promise<string[]> {
         const recs = await prisma.game_lost_in_translation.findMany({
             select: {
                 track_id: true

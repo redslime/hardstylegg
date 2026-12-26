@@ -124,7 +124,7 @@ export class ServerCompleteAlbumGame extends ServerGameDef<CompleteAlbumContaine
         })
     }
 
-    override async getExistingTracks(): Promise<string[]> {
+    override async getExistingItems(): Promise<string[]> {
         const recs = await prisma.game_complete_album.findMany({
             select: {
                 album_id: true

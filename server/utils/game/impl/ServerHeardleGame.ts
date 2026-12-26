@@ -99,7 +99,7 @@ export class ServerHeardleGame extends ServerGameDef<HeardleContainer> {
         return this.respondAttempts(reportItem)
     }
 
-    override async getExistingTracks(): Promise<string[]> {
+    override async getExistingItems(): Promise<string[]> {
         const recs = await prisma.game_heardle.findMany({
             select: {
                 track_id: true
