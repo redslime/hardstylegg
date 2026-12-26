@@ -42,45 +42,60 @@ const validateGuess = (item: CompleteAlbumItem) => {
 <template>
   <GameTitle :gameDef="gameDef" :container="props.container" />
 
-  <div class="text-xl text-center text-base-content/80 mb-2">{{ title }}</div>
+  <div class="flex flex-col bg-base-100 rounded-box shadow-md">
+    <div class="bg-base-300 p-3 text-center whitespace-pre-wrap rounded-lg">
+      <div class="flex flex-row bg-base-100 rounded-t-md shadow-md relative -m-3">
+        <img
+            :src="album.getImageUrl()"
+            alt="Track artwork"
+            class="max-h-80 w-25 rounded-tl-md object-cover"
+        />
 
-  <div class="flex justify-center">
-    <ul class="list bg-base-100 rounded-box shadow-md divide-y divide-base-300">
-      <li
-          v-for="(item, index) in items"
-          :key="item.name"
-          class="flex items-center gap-3 py-2 px-3"
-      >
-        <div class="text-xl tabular-nums font-mono w-6"
-             :class="{
+        <div class="flex flex-col p-4 justify-center text-left bg-base-100 rounded-t-md">
+          <p class="text-xl font-semibold text-balance">{{ album.title }}</p>
+          <p class="opacity-80 text-sm">{{ album.getArtistsString() }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center mt-2">
+      <ul class="list divide-y divide-base-300">
+        <li
+            v-for="(item, index) in items"
+            :key="item.name"
+            class="flex items-center gap-3 py-2 px-3"
+        >
+          <div class="text-xl tabular-nums font-mono w-6"
+               :class="{
             'opacity-30': !item.hidden || (!finished && !item.correct),
             'text-error': finished && !item.correct && item.hidden,
             'text-success': item.correct
           }">
-          {{ index + 1 }}
-        </div>
-
-        <div class="flex-1">
-          <div class="font-semibold flex items-center gap-2">
-            <template v-if="!finished && item.hidden && !item.correct">
-              <input
-                  v-model="item.guess"
-                  type="text"
-                  class="input input-xs w-full"
-                  @input="validateGuess(item)"
-                  :class="{'input-error': item.correct === false}"
-              />
-            </template>
-
-            <template v-else>
-              {{ item.name }}
-            </template>
+            {{ index + 1 }}
           </div>
 
-          <div class="text-xs opacity-60">{{ item.artist }}</div>
-        </div>
-      </li>
-    </ul>
+          <div class="flex-1">
+            <div class="font-semibold flex items-center gap-2">
+              <template v-if="!finished && item.hidden && !item.correct">
+                <input
+                    v-model="item.guess"
+                    type="text"
+                    class="input input-xs w-full"
+                    @input="validateGuess(item)"
+                    :class="{'input-error': item.correct === false}"
+                />
+              </template>
+
+              <template v-else>
+                {{ item.name }}
+              </template>
+            </div>
+
+            <div class="text-xs opacity-60">{{ item.artist }}</div>
+          </div>
+        </li>
+      </ul>
+    </div>
   </div>
 
   <div class="mt-4 text-center" v-if="finished && props.container.album && currentIndex === props.position">
