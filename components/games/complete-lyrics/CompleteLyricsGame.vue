@@ -3,6 +3,7 @@ import {GameState} from "~/types/models";
 import {computed, reactive, watch} from 'vue'
 import type {CompleteLyricsContainer} from "~/types/gameModels";
 import {FlatTrack} from "~/types/content";
+import TrackListenButton from "~/components/TrackListenButton.vue";
 
 const { $gameRegistry } = useNuxtApp();
 const gameDef = $gameRegistry.CompleteLyricsDef
@@ -22,7 +23,6 @@ const props = defineProps<{
 const state = computed(() => props.state)
 const finished = computed(() => state.value == GameState.SUCCEEDED || state.value == GameState.FAILED)
 const track = computed<FlatTrack>(() => FlatTrack.fromJson(props.container.track))
-const description = computed(() => track.value.getDisplayName())
 const text = computed(() => props.container.text)
 const currentIndex = inject<number>('currentIndex')
 
@@ -79,9 +79,21 @@ watch(answers, (newAnswers) => {
   <GameTitle :gameDef="gameDef" :container="props.container" />
 
   <div class="flex flex-col items-center">
-    <div class="text-xl text-center text-base-content/80 mb-4">{{ description }}</div>
     <div class="bg-base-300 p-3 text-center whitespace-pre-wrap rounded-lg">
-      <div class="space-y-2">
+      <div class="flex flex-row bg-base-100 rounded-t-md shadow-md relative -m-3">
+        <img
+            :src="track.getImageUrl()"
+            alt="Track artwork"
+            class="max-h-80 w-25 rounded-tl-md object-cover"
+        />
+
+        <div class="flex flex-col p-4 justify-center text-left bg-base-100 rounded-t-md">
+          <p class="text-xl font-semibold text-balance">{{ track.title }}</p>
+          <p class="opacity-80 text-sm">{{ track.getArtistsString() }}</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 mt-6">
         <template v-for="(line, lineIndex) in lines" :key="lineIndex">
           <p>
             <template v-for="(part, i) in line.parts" :key="i">
