@@ -1,0 +1,15 @@
+import {ClientGameDef} from "~/utils/game/ClientGameDef";
+import type { {{pascalCase name}}Container } from "~/types/gameModels";
+import {GAME_METAS} from "#shared/games";
+import {{pascalCase name}}Game from "~/components/games/{{dashCase name}}/{{pascalCase name}}Game.vue";
+import {{pascalCase name}}Icon from "~/components/games/{{dashCase name}}/{{pascalCase name}}Icon.vue";
+import {{pascalCase name}}Preview from "~/components/games/{{dashCase name}}/{{pascalCase name}}Preview.vue";
+import {{pascalCase name}}Editor from "~/components/games/{{dashCase name}}/{{pascalCase name}}Editor.vue";
+import {{pascalCase name}}Summary from "~/components/games/{{dashCase name}}/{{pascalCase name}}Summary.vue";
+
+export class Client{{pascalCase name}}Game extends ClientGameDef<{{pascalCase name}}Container> {
+
+  constructor() {
+    super(GAME_METAS.{{pascalCase name}}, {{pascalCase name}}Game, {{pascalCase name}}Icon, {{pascalCase name}}Preview, {{pascalCase name}}Editor, {{pascalCase name}}Summary);
+  }
+}

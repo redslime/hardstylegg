@@ -1,0 +1,39 @@
+<script setup lang="ts">
+  import type { {{pascalCase name}}Container } from "~/types/gameModels";
+  import {ref} from "vue";
+  import DashboardGameLoadingSpinner from "~/components/dashboard/DashboardGameLoadingSpinner.vue";
+  import {{pascalCase name}}Preview from "~/components/games/{{dashCase name}}/{{pascalCase name}}Preview.vue";
+  import {watchOnce} from "@vueuse/shared";
+
+  const { $gameRegistry } = useNuxtApp();
+  const gameDef = $gameRegistry.{{pascalCase name}}Def
+  const { data, pending, error } = await useAsyncData<{{pascalCase name}}Container[]>(() => gameDef.getAllInstances(), { lazy: true })
+  const instances = ref<{{pascalCase name}}Container[] | undefined>()
+  const editing = ref<{{pascalCase name}}Container | undefined>()
+
+  watchOnce(data, () => instances.value = data.value)
+</script>
+
+<template>
+  <DashboardGameLoadingSpinner :pending="pending" :error="error" />
+
+  <div v-if="data">
+    <DashboardGameEditor
+        v-model:instances="instances"
+        v-model:editing="editing"
+        :gameDef="gameDef"
+    >
+      <template #previewBody="{ instance, clicked }">
+        <{{pascalCase name}}Preview :instance="instance" @click="clicked()" />
+      </template>
+
+      <template #editTitle v-if="editing">
+
+      </template>
+
+      <template #editBody v-if="editing">
+
+      </template>
+    </DashboardGameEditor>
+  </div>
+</template>

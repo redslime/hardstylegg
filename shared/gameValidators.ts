@@ -1,4 +1,5 @@
 import type {
+    // AUTO-GENERATED CONTAINER
     ArtworkContainer,
     CompleteAlbumContainer,
     CompleteLyricsContainer,

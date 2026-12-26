@@ -1,0 +1,12 @@
+import {ServerGameDef} from "~/server/utils/game/ServerGameDef";
+import type { {{pascalCase name}}Container } from "~/types/gameModels";
+import {GAME_METAS} from "#shared/games";
+import type {game_{{lowerCase name}}Model} from "~/generated/prisma/models";
+import prisma from "~/lib/prisma";
+
+export class Server{{pascalCase name}}Game extends ServerGameDef<{{pascalCase name}}Container> {
+
+  constructor() {
+    super(GAME_METAS.{{pascalCase name}});
+  }
+}

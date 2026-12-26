@@ -1,0 +1,26 @@
+<script setup lang="ts">
+  import {ref} from 'vue'
+  import {GameState} from "~/types/models";
+  import type { {{pascalCase name}}Container } from "~/types/gameModels";
+
+  const { $gameRegistry } = useNuxtApp();
+  const gameDef = $gameRegistry.{{pascalCase name}}Def
+  const isMobile = inject<boolean>('isMobile')
+  const emit = defineEmits<{ onFinish: [state: GameState] }>()
+  const props = defineProps<{
+    state: GameState,
+    position: number,
+    container: {{pascalCase name}}Container
+  }>()
+  watch(() => props.state, state => {
+    if(state == GameState.SUCCEEDED || state == GameState.FAILED) {
+      selectedYear.value = goal.value
+    }
+  })
+</script>
+
+<template>
+  <div class="w-full">
+    <GameTitle :gameDef="gameDef" :container="props.container" />
+  </div>
+</template>

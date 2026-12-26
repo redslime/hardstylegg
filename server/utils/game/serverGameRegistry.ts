@@ -13,6 +13,7 @@ import {ServerZoomerGame} from "~/server/utils/game/impl/ServerZoomerGame";
 import {ServerLostInTranslationGame} from "~/server/utils/game/impl/ServerLostInTranslationGame";
 import {ServerWordleGame} from "~/server/utils/game/impl/ServerWordleGame";
 import {ServerNavigatorGame} from "~/server/utils/game/impl/ServerNavigatorGame";
+// AUTO-GENERATED GAME IMPORT
 
 const games: ServerGameDef<any>[] = []
 
@@ -37,6 +38,7 @@ export function findGameByName<T extends EditorContainer>(name: string): ServerG
 
 export function registerGames() {
     games.push(
+        // AUTO-GENERATED GAME DEFINITIONS
         new ServerArtworkGame(),
         new ServerCompleteAlbumGame(),
         new ServerCompleteLyricsGame(),

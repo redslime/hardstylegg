@@ -1,5 +1,6 @@
 import type {GameMeta} from "#shared/GameMeta";
 import {
+    // AUTO-GENERATED VALIDATE IMPORT
     validateArtwork,
     validateCompleteAlbum,
     validateCompleteLyrics,
@@ -18,6 +19,7 @@ import {
 } from "#shared/gameValidators";
 
 export const GAME_METAS = {
+    // AUTO-GENERATED GAME DEFINITION
     Artwork: {
         id: 1,
         name: "Artwork",

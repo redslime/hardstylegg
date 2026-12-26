@@ -1,0 +1,16 @@
+<script setup lang="ts">
+  import type { {{pascalCase name}}Container } from "~/types/gameModels";
+
+  const { $gameRegistry } = useNuxtApp();
+  const gameDef = $gameRegistry.{{pascalCase name}}Def
+  const { instance, pointer } = defineProps({
+    instance: { type: Object as PropType<{{pascalCase name}}Container>, required: true },
+    pointer: { type: Boolean, default: true }
+  })
+</script>
+
+<template>
+  <DashboardGamePreviewHeader :gameDef="gameDef" :pointer="pointer" :container="instance">
+
+  </DashboardGamePreviewHeader>
+</template>

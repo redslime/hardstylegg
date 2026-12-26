@@ -14,10 +14,12 @@ import {ClientLostInTranslationGame} from "~/utils/game/impl/ClientLostInTransla
 import {ClientWordleGame} from "~/utils/game/impl/ClientWordleGame";
 import {ClientNavigatorGame} from "~/utils/game/impl/ClientNavigatorGame";
 import {ClientPuzzleGame} from "~/utils/game/impl/ClientPuzzleGame";
+// AUTO-GENERATED GAME IMPORT
 
 export class ClientGameRegistry {
     private games: ClientGameDef<any>[] = []
 
+    // AUTO-GENERATED GAME DEFINITIONS
     public ArtworkDef = new ClientArtworkGame()
     public CompleteAlbumDef = new ClientCompleteAlbumGame()
     public CompleteLyricsDef = new ClientCompleteLyricsGame()
@@ -36,6 +38,7 @@ export class ClientGameRegistry {
 
     constructor() {
         this.games.push(
+            // AUTO-GENERATED GAME REGISTRATION
             this.ArtworkDef,
             this.CompleteAlbumDef,
             this.CompleteLyricsDef,
