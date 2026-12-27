@@ -43,5 +43,7 @@ function del() {
 </template>
 
 <style scoped>
-
+.join-item {
+  border-width: 0;
+}
 </style>

@@ -80,9 +80,9 @@ export default defineNuxtConfig({
 
     pwa: {
         registerType: 'autoUpdate',
-        strategies: 'injectManifest',
-        srcDir: 'public',
+        strategies: 'buildSW',
         filename: 'sw.js',
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         manifest: {
             name: 'hardstyle.gg',
             short_name: 'hardstyle.gg',
@@ -104,8 +104,8 @@ export default defineNuxtConfig({
             display: 'standalone',
             orientation: 'portrait'
         },
-        workbox: {
-            navigateFallback: '/',
+        buildSW: {
+            swSrc: 'sw.js',
             globPatterns: ['**/*.{js,css,html,png,svg,ico,geojson}']
         },
         devOptions: {

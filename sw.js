@@ -1,4 +1,4 @@
-import {precacheAndRoute} from 'workbox-precaching';
+import {precacheAndRoute} from '@vite-pwa/workbox-swkit/precaching';
 
 precacheAndRoute(self.__WB_MANIFEST || []);
 
